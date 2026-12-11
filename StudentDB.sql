@@ -1,0 +1,26 @@
+CREATE DATABASE StudentDB;
+GO
+
+USE StudentDB;
+GO
+
+CREATE TABLE dbo.Students
+(
+    StudentId INT IDENTITY(1,1) PRIMARY KEY,
+    StudentName NVARCHAR(100) NOT NULL,
+    Email NVARCHAR(150) NOT NULL,
+    Course NVARCHAR(100) NOT NULL,
+    Age INT NOT NULL CHECK (Age BETWEEN 1 AND 120)
+);
+GO
+
+CREATE TABLE dbo.AuditLogs
+(
+    LogId INT IDENTITY(1,1) PRIMARY KEY,
+    StudentId INT NOT NULL,
+    Action NVARCHAR(50) NOT NULL,
+    ActionDate DATETIME2 NOT NULL DEFAULT SYSDATETIME(),
+    CONSTRAINT FK_AuditLogs_Students
+        FOREIGN KEY (StudentId) REFERENCES dbo.Students(StudentId) ON DELETE CASCADE
+);
+GO
